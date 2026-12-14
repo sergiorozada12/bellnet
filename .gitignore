@@ -1,0 +1,30 @@
+# Only these top-level entries are tracked; everything else (runs/, results/, figures-old/, the data
+# files, .venv/, lightning_logs/, ...) is ignored.
+/*
+!/.gitignore
+!/src/
+!/figures/
+!/run.py
+!/requirements.txt
+!/README.md
+# data/: only the scripts that download and preprocess the NYC data (not the data itself)
+!/data/
+/data/*
+!/data/fetch_nyc.sh
+!/data/prepare_nyc.py
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+*~
+*.swp
+.idea/
+.vscode/

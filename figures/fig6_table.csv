@@ -1,0 +1,49 @@
+test,variant,K1,K5,K10,K15
+train,BellNet (best recipe),33 ± 0,15 ± 0,11 ± 0,9 ± 0
+train,Random $h$ (not learned),200 ± 0,200 ± 0,200 ± 0,200 ± 0
+train,Fixed $h_k = \gamma^k$,51 ± 0,20 ± 0,13 ± 0,10 ± 0
+train,Policy iteration (same $K$),51,19,11,11
+train,MSE loss (no log),33 ± 1,200 ± 52,171.5 ± 189,200 ± 0
+train,TD loss (target detached),100.5 ± 145,200 ± 183,200 ± 0,200 ± 0
+train,Full backprop. (through the policy),200 ± 167,200 ± 182,200 ± 0,200 ± 0
+train,Fixed $U = 10$,200 ± 0,200 ± 0,200 ± 0,8 ± 0
+train,Fixed $U = 20$,200 ± 0,200 ± 0,11 ± 0,10 ± 0
+train,Fixed $U = 30$,200 ± 0,15 ± 0,12 ± 0,10 ± 0
+train,Fixed $U = 50$,200 ± 0,18 ± 0,13 ± 0,10 ± 0
+train,Fixed $U = 70$,33 ± 0,19 ± 0,13 ± 0,10 ± 0
+train,Constant $\tau = 1$,200 ± 0,200 ± 0,200 ± 0,200 ± 0
+train,Constant $\tau = 10^{-1}$,200 ± 0,200 ± 0,200 ± 0,200 ± 0
+train,Constant $\tau = 10^{-3}$,200 ± 0,57.5 ± 6,13 ± 0,11 ± 0
+train,Constant $\tau = 10^{-5}$,33 ± 0,15 ± 0,12 ± 0,10 ± 0
+fare3,BellNet (best recipe),44 ± 0,20 ± 1,14 ± 0,10 ± 0
+fare3,Random $h$ (not learned),200 ± 0,200 ± 0,200 ± 0,200 ± 0
+fare3,Fixed $h_k = \gamma^k$,86 ± 0,31 ± 0,18 ± 0,14 ± 0
+fare3,Policy iteration (same $K$),87,31,19,15
+fare3,MSE loss (no log),45 ± 1,194 ± 142,200 ± 156,200 ± 0
+fare3,TD loss (target detached),94 ± 76,22 ± 180,200 ± 116,200 ± 100
+fare3,Full backprop. (through the policy),200 ± 156,200 ± 149,200 ± 0,200 ± 0
+fare3,Fixed $U = 10$,200 ± 0,200 ± 0,200 ± 0,9 ± 0
+fare3,Fixed $U = 20$,200 ± 0,200 ± 0,14 ± 0,13 ± 0
+fare3,Fixed $U = 30$,200 ± 0,20 ± 1,17 ± 1,14 ± 0
+fare3,Fixed $U = 50$,200 ± 0,27 ± 3,18 ± 0,14 ± 0
+fare3,Fixed $U = 70$,44 ± 0,30 ± 6,18 ± 4,14 ± 0
+fare3,Constant $\tau = 1$,200 ± 0,200 ± 0,200 ± 0,200 ± 0
+fare3,Constant $\tau = 10^{-1}$,200 ± 0,200 ± 0,200 ± 0,200 ± 0
+fare3,Constant $\tau = 10^{-3}$,200 ± 0,18 ± 0,12 ± 0,10 ± 0
+fare3,Constant $\tau = 10^{-5}$,44 ± 0,20 ± 1,14 ± 0,10 ± 0
+conc2,BellNet (best recipe),44 ± 0,20 ± 0,13 ± 0,11 ± 0
+conc2,Random $h$ (not learned),200 ± 0,200 ± 0,200 ± 0,200 ± 0
+conc2,Fixed $h_k = \gamma^k$,78 ± 0,29 ± 0,17 ± 0,13 ± 0
+conc2,Policy iteration (same $K$),78,28,19,15
+conc2,MSE loss (no log),44 ± 0,18 ± 183,12.5 ± 188,200 ± 0
+conc2,TD loss (target detached),44 ± 143,143.5 ± 178,200 ± 0,200 ± 0
+conc2,Full backprop. (through the policy),200 ± 156,200 ± 180,200 ± 0,200 ± 0
+conc2,Fixed $U = 10$,200 ± 0,200 ± 0,200 ± 0,11 ± 0
+conc2,Fixed $U = 20$,200 ± 0,200 ± 0,13 ± 0,12 ± 0
+conc2,Fixed $U = 30$,200 ± 0,20 ± 0,16 ± 0,13 ± 0
+conc2,Fixed $U = 50$,200 ± 0,25 ± 0,17 ± 0,13 ± 0
+conc2,Fixed $U = 70$,44 ± 0,27 ± 0,17 ± 0,13 ± 0
+conc2,Constant $\tau = 1$,200 ± 0,200 ± 0,200 ± 0,200 ± 0
+conc2,Constant $\tau = 10^{-1}$,200 ± 0,200 ± 0,200 ± 0,200 ± 0
+conc2,Constant $\tau = 10^{-3}$,200 ± 0,200 ± 0,200 ± 0,200 ± 0
+conc2,Constant $\tau = 10^{-5}$,43 ± 0,19 ± 0,15 ± 0,14 ± 0

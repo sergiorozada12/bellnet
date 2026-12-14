@@ -1,0 +1,35 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{Unrolls $U'$ after which BellNet keeps at least 99\,\% of optimal actions on the NYC taxi MDP (median and IQR over 40 training seeds).}
+\label{tab:ablation}
+\begin{tabular}{@{}p{3.0cm}@{\hspace{6pt}}cccc@{\hspace{6pt}}cccc@{\hspace{6pt}}cccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Original} & \multicolumn{4}{c}{Fares $\times 3$} & \multicolumn{4}{c}{Pickup density$^2$} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9} \cmidrule(lr){10-13}
+Variant & $K=1$ & $K=5$ & $K=10$ & $K=15$ & $K=1$ & $K=5$ & $K=10$ & $K=15$ & $K=1$ & $K=5$ & $K=10$ & $K=15$ \\
+\midrule
+\raggedright BellNet (best recipe) & \textbf{33}\,{\scriptsize$\pm$0} & \textbf{15}\,{\scriptsize$\pm$0} & \textbf{11}\,{\scriptsize$\pm$0} & \underline{9}\,{\scriptsize$\pm$0} & \textbf{44}\,{\scriptsize$\pm$0} & \underline{20}\,{\scriptsize$\pm$1} & \underline{14}\,{\scriptsize$\pm$0} & \underline{10}\,{\scriptsize$\pm$0} & \underline{44}\,{\scriptsize$\pm$0} & 20\,{\scriptsize$\pm$0} & \underline{13}\,{\scriptsize$\pm$0} & \textbf{11}\,{\scriptsize$\pm$0} \\
+\midrule
+\raggedright Random $h$ (not learned) & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} \\
+\raggedright Fixed $h_k = \gamma^k$ & \underline{51}\,{\scriptsize$\pm$0} & 20\,{\scriptsize$\pm$0} & 13\,{\scriptsize$\pm$0} & 10\,{\scriptsize$\pm$0} & 86\,{\scriptsize$\pm$0} & 31\,{\scriptsize$\pm$0} & 18\,{\scriptsize$\pm$0} & 14\,{\scriptsize$\pm$0} & 78\,{\scriptsize$\pm$0} & 29\,{\scriptsize$\pm$0} & 17\,{\scriptsize$\pm$0} & 13\,{\scriptsize$\pm$0} \\
+\raggedright Policy iteration (same $K$) & \underline{51} & 19 & \textbf{11} & 11 & 87 & 31 & 19 & 15 & 78 & 28 & 19 & 15 \\
+\midrule
+\raggedright MSE loss (no log) & \textbf{33}\,{\scriptsize$\pm$1} & 200\,{\scriptsize$\pm$52} & 171.5\,{\scriptsize$\pm$189} & 200\,{\scriptsize$\pm$0} & \underline{45}\,{\scriptsize$\pm$1} & 194\,{\scriptsize$\pm$142} & 200\,{\scriptsize$\pm$156} & 200\,{\scriptsize$\pm$0} & \underline{44}\,{\scriptsize$\pm$0} & \textbf{18}\,{\scriptsize$\pm$183} & \textbf{12.5}\,{\scriptsize$\pm$188} & 200\,{\scriptsize$\pm$0} \\
+\raggedright TD loss (target detached) & 100.5\,{\scriptsize$\pm$145} & 200\,{\scriptsize$\pm$183} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 94\,{\scriptsize$\pm$76} & 22\,{\scriptsize$\pm$180} & 200\,{\scriptsize$\pm$116} & 200\,{\scriptsize$\pm$100} & \underline{44}\,{\scriptsize$\pm$143} & 143.5\,{\scriptsize$\pm$178} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} \\
+\raggedright Full backprop. (through the policy) & 200\,{\scriptsize$\pm$167} & 200\,{\scriptsize$\pm$182} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$156} & 200\,{\scriptsize$\pm$149} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$156} & 200\,{\scriptsize$\pm$180} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} \\
+\midrule
+\raggedright Fixed $U = 10$ & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & \textbf{8}\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & \textbf{9}\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & \textbf{11}\,{\scriptsize$\pm$0} \\
+\raggedright Fixed $U = 20$ & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & \textbf{11}\,{\scriptsize$\pm$0} & 10\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & \underline{14}\,{\scriptsize$\pm$0} & 13\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & \underline{13}\,{\scriptsize$\pm$0} & \underline{12}\,{\scriptsize$\pm$0} \\
+\raggedright Fixed $U = 30$ & 200\,{\scriptsize$\pm$0} & \textbf{15}\,{\scriptsize$\pm$0} & \underline{12}\,{\scriptsize$\pm$0} & 10\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & \underline{20}\,{\scriptsize$\pm$1} & 17\,{\scriptsize$\pm$1} & 14\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 20\,{\scriptsize$\pm$0} & 16\,{\scriptsize$\pm$0} & 13\,{\scriptsize$\pm$0} \\
+\raggedright Fixed $U = 50$ & 200\,{\scriptsize$\pm$0} & \underline{18}\,{\scriptsize$\pm$0} & 13\,{\scriptsize$\pm$0} & 10\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 27\,{\scriptsize$\pm$3} & 18\,{\scriptsize$\pm$0} & 14\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 25\,{\scriptsize$\pm$0} & 17\,{\scriptsize$\pm$0} & 13\,{\scriptsize$\pm$0} \\
+\raggedright Fixed $U = 70$ & \textbf{33}\,{\scriptsize$\pm$0} & 19\,{\scriptsize$\pm$0} & 13\,{\scriptsize$\pm$0} & 10\,{\scriptsize$\pm$0} & \textbf{44}\,{\scriptsize$\pm$0} & 30\,{\scriptsize$\pm$6} & 18\,{\scriptsize$\pm$4} & 14\,{\scriptsize$\pm$0} & \underline{44}\,{\scriptsize$\pm$0} & 27\,{\scriptsize$\pm$0} & 17\,{\scriptsize$\pm$0} & 13\,{\scriptsize$\pm$0} \\
+\midrule
+\raggedright Constant $\tau = 1$ & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} \\
+\raggedright Constant $\tau = 10^{-1}$ & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} \\
+\raggedright Constant $\tau = 10^{-3}$ & 200\,{\scriptsize$\pm$0} & 57.5\,{\scriptsize$\pm$6} & 13\,{\scriptsize$\pm$0} & 11\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & \textbf{18}\,{\scriptsize$\pm$0} & \textbf{12}\,{\scriptsize$\pm$0} & \underline{10}\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} & 200\,{\scriptsize$\pm$0} \\
+\raggedright Constant $\tau = 10^{-5}$ & \textbf{33}\,{\scriptsize$\pm$0} & \textbf{15}\,{\scriptsize$\pm$0} & \underline{12}\,{\scriptsize$\pm$0} & 10\,{\scriptsize$\pm$0} & \textbf{44}\,{\scriptsize$\pm$0} & \underline{20}\,{\scriptsize$\pm$1} & \underline{14}\,{\scriptsize$\pm$0} & \underline{10}\,{\scriptsize$\pm$0} & \textbf{43}\,{\scriptsize$\pm$0} & \underline{19}\,{\scriptsize$\pm$0} & 15\,{\scriptsize$\pm$0} & 14\,{\scriptsize$\pm$0} \\
+\bottomrule
+\end{tabular}
+\end{table*}
